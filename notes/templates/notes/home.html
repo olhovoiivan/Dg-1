@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>{{ page_title }}</h1>
+    </header>
+
+    <main class="notes-container">
+        {% for note in notes_list %}
+        <div class="note-card">
+            <h2>{{ note.title }}</h2>
+            <p>{{ note.content }}</p>
+            <small>Створено: {{ note.created_at }}</small>
+        </div>
+        {% endfor %}
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Нотатки Django</p>
+    </footer>
+</body>
+</html>
